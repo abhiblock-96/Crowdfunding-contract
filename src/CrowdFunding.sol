@@ -37,7 +37,7 @@ event Withdrawn(uint256 indexed campaignId, address indexed creator, uint256 amo
  * fund, cancel, refund, and withdraw campaign funds.
  * @dev Campaign status is computed dynamically from campaign state.
  */
-contract CrowdFunding  is ReentrancyGuard{
+contract CrowdFunding is ReentrancyGuard {
     /// @notice Stores all information related to a crowdfunding campaign.
     struct CampaignDetail {
         string title;
@@ -164,7 +164,7 @@ contract CrowdFunding  is ReentrancyGuard{
     /// @notice Refunds a contributor after a failed campaign.
     /// @dev Refund can only be claimed once.
     /// @param campaignId The campaign ID.
-    function refund(uint256 campaignId) external nonReentrant{
+    function refund(uint256 campaignId) external nonReentrant {
         if (getCampaignStatus(campaignId) != CampaignStatus.FAILED) revert CampaignNotFailed();
 
         uint256 userBal = s_contribution[campaignId][msg.sender];
@@ -180,7 +180,7 @@ contract CrowdFunding  is ReentrancyGuard{
     /// @notice Withdraws campaign funds after reaching the funding goal.
     /// @dev Can only be called once by the campaign creator.
     /// @param campaignId The campaign ID.
-    function withdraw(uint256 campaignId) external nonReentrant{
+    function withdraw(uint256 campaignId) external nonReentrant {
         CampaignDetail storage campaign = s_campaign[campaignId];
 
         if (getCampaignStatus(campaignId) != CampaignStatus.SUCCESSFUL) revert CampaignNotSuccessful();
