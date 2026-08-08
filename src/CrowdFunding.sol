@@ -3,33 +3,6 @@ pragma solidity ^0.8.4;
 
 import {ReentrancyGuard} from "openzeppelin-contracts/contract/ReentrancyGuard.sol";
 
-error EmptyTitleNotAllowed();
-error InvalidDeadline();
-error InvalidTargetAmount();
-error CampaignNotFound();
-error OnlyCreatorCanCancel();
-error CannotBeCancelled();
-error InvalidAmount();
-error CampaignNotActive();
-error CampaignNotFailed();
-error RefundFailed();
-error NoContribution();
-error CampaignNotSuccessful();
-error WithdrawFailed();
-error OnlyCreatorCanWithdraw();
-
-/// @notice Emitted when a new campaign is created.
-event CampaignCreated(uint256 indexed campaignId, address indexed creator, uint256 targetAmount, uint256 deadline);
-
-/// @notice Emitted when a user funds a campaign.
-event CampaignFunded(uint256 indexed campaignId, address indexed contributor, uint256 amount);
-
-/// @notice Emitted when a contributor receives a refund.
-event Refunded(uint256 indexed campaignId, address indexed contributor, uint256 amount);
-
-/// @notice Emitted when a creator withdraws campaign funds.
-event Withdrawn(uint256 indexed campaignId, address indexed creator, uint256 amount);
-
 /**
  * @title CrowdFunding
  * @author Abhishek Maurya
@@ -69,14 +42,45 @@ contract CrowdFunding is ReentrancyGuard {
     /// @notice Stores the IDs of all created campaigns.
     uint256[] private s_campaignIdlist;
 
+    /// @notice Emitted when a new campaign is created.
+    event CampaignCreated(uint256 indexed campaignId, address indexed creator, uint256 targetAmount, uint256 deadline);
+
+    /// @notice Emitted when a user funds a campaign.
+    event CampaignFunded(uint256 indexed campaignId, address indexed contributor, uint256 amount);
+
+    /// @notice Emitted when a contributor receives a refund.
+    event Refunded(uint256 indexed campaignId, address indexed contributor, uint256 amount);
+
+    /// @notice Emitted when a creator withdraws campaign funds.
+    event WithdrawSuccessfull(uint256 indexed campaignId, address indexed creator, uint256 amount);
+
+    /// @notice Emitted when a creator cancels a campaign.
+    event CampaignCancelled(uint256 indexed campaignId);
+
+    error EmptyTitleNotAllowed();
+    error InvalidDeadline();
+    error InvalidTargetAmount();
+    error CampaignNotFound();
+    error OnlyCreatorCanCancel();
+    error CannotBeCancelled();
+    error InvalidAmount();
+    error CampaignNotActive();
+    error CampaignNotFailed();
+    error RefundFailed();
+    error NoContribution();
+    error CampaignNotSuccessful();
+    error WithdrawFailed();
+    error OnlyCreatorCanWithdraw();
+    error DirectEtherNotAllowed();
+
     /// @notice Rejects direct ETH transfers to the contract.
     receive() external payable {
-        revert();
+        revert DirectEtherNotAllowed();
     }
 
     /// @notice Rejects calls to non-existent functions and direct ETH transfers with calldata.
     fallback() external payable {
-        revert();
+        revert DirectEtherNotAllowed();
     }
 
     /// @notice Returns the current status of a campaign.
@@ -84,7 +88,7 @@ contract CrowdFunding is ReentrancyGuard {
     /// and target amount.
     /// @param campaignId The ID of the campaign.
     /// @return The current campaign status.
-    function getCampaignStatus(uint256 campaignId) public view returns (CampaignStatus) {
+    function getCampaignStatus(uint256 campaignId) internal view returns (CampaignStatus) {
         CampaignDetail storage campaign = s_campaign[campaignId];
         if (campaign.creator == address(0)) revert CampaignNotFound();
 
@@ -145,6 +149,8 @@ contract CrowdFunding is ReentrancyGuard {
         if (msg.sender != campaign.creator) revert OnlyCreatorCanCancel();
 
         campaign.cancelled = true;
+
+        emit CampaignCancelled(campaignId);
     }
 
     /// @notice Contribute ETH to a campaign.
@@ -191,7 +197,7 @@ contract CrowdFunding is ReentrancyGuard {
 
         (bool success,) = payable(msg.sender).call{value: amount}("");
         if (!success) revert WithdrawFailed();
-        emit Withdrawn(campaignId, msg.sender, amount);
+        emit WithdrawSuccessfull(campaignId, msg.sender, amount);
     }
 
     /// @notice Returns all created campaign IDs.
@@ -234,6 +240,44 @@ contract CrowdFunding is ReentrancyGuard {
     /// @notice Returns the total number of campaigns created.
     /// @return The number of campaigns created.
     function totalCampaigns() external view returns (uint256) {
-        return s_campaignId - 1;
+        return s_campaignIdlist.length;
+    }
+
+    /**
+     * @notice Returns the complete details of a campaign.
+     * @dev Reverts if the campaign does not exist. The campaign is considered
+     *      non-existent when its creator address is the zero address.
+     * @param campaignId The unique identifier of the campaign.
+     * @return title The title of the campaign.
+     * @return creator The address that created the campaign.
+     * @return withdrawn Whether the campaign funds have been withdrawn.
+     * @return cancelled Whether the campaign has been cancelled.
+     * @return targetAmount The funding target of the campaign.
+     * @return raisedAmount The total amount of ETH raised by the campaign.
+     * @return deadline The timestamp after which the campaign can no longer be funded.
+     */
+    function getCampaignDetails(uint256 campaignId)
+        external
+        view
+        returns (
+            string memory title,
+            address creator,
+            bool withdrawn,
+            bool cancelled,
+            uint256 targetAmount,
+            uint256 raisedAmount,
+            uint256 deadline
+        )
+    {
+        CampaignDetail storage campaign = s_campaign[campaignId];
+        if (campaign.creator == address(0)) revert CampaignNotFound();
+
+        title = campaign.title;
+        creator = campaign.creator;
+        withdrawn = campaign.withdrawn;
+        cancelled = campaign.cancelled;
+        targetAmount = campaign.targetAmount;
+        raisedAmount = campaign.raisedAmount;
+        deadline = campaign.deadline;
     }
 }
