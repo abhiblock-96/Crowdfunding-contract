@@ -72,6 +72,7 @@ contract CrowdFunding is ReentrancyGuard {
     error WithdrawFailed();
     error OnlyCreatorCanWithdraw();
     error DirectEtherNotAllowed();
+    error CreatorCannotContribute();
 
     /// @notice Rejects direct ETH transfers to the contract.
     receive() external payable {
@@ -155,12 +156,14 @@ contract CrowdFunding is ReentrancyGuard {
 
     /// @notice Contribute ETH to a campaign.
     /// @dev Campaign must be active.
+    /// @dev Creator cannot contibute to Campaign.
     /// @param campaignId The campaign ID.
     function fund(uint256 campaignId) external payable {
         CampaignDetail storage campaign = s_campaign[campaignId];
 
         if (getCampaignStatus(campaignId) != CampaignStatus.ACTIVE) revert CampaignNotActive();
         if (msg.value == 0) revert InvalidAmount();
+        if (msg.sender == campaign.creator) revert CreatorCannotContribute();
 
         campaign.raisedAmount += msg.value;
         s_contribution[campaignId][msg.sender] += msg.value;
