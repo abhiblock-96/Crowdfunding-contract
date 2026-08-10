@@ -134,4 +134,13 @@ contract BaseContract is Test {
 
         _warpToEnd(campaignId);
     }
+
+    function _faucet(address funder, uint256 amount) internal {
+        vm.deal(funder, amount);
+    }
+
+    function _fund(address funder, uint256 amount, uint256 campaignId) internal {
+        vm.prank(funder);
+        crowdFunding.fund{value: amount}(campaignId);
+    }
 }

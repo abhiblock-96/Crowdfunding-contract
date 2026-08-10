@@ -282,6 +282,18 @@ contract CrowdFundingUnitTest is BaseContract {
     }
 
     /**
+     * @notice Verifies that the campaign creator cannot contribute funds to their own campaign.
+     */
+    function test_fund_CreatorCannotContribute() external {
+        uint256 campaignId = _createCampaign(campaignTitle, targetAmount, deadline);
+
+        _faucet(creator, 5 ether);
+        vm.prank(creator);
+        vm.expectRevert(CrowdFunding.CreatorCannotContribute.selector);
+        crowdFunding.fund{value: contribution}(campaignId);
+    }
+
+    /**
      * @notice Ensures the CampaignFunded event is emitted with the expected values.
      */
     function test_fund_EmitsCampaignFundedEvent() external {
