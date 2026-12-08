@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FAF9F6;
+  --color-surface: #E9E8E2;
+  --color-surface-soft: #F3F2EC;
+  --color-ink: #242C35;
+  --color-ink-muted: #525D68;
+  --color-accent: #536B83;
+  --color-accent-hover: #44596E;
+  --color-secondary: #A5B5A5;
+  --color-secondary-soft: #DCE4DC;
+  --color-terracotta: #B66A5A;
+  --color-terracotta-soft: #F1E3DF;
+  --color-border: #D6D4CA;
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #242C35;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #242C35;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(at 14% 8%, rgba(165, 181, 165, 0.14) 0px, transparent 50%),
+      radial-gradient(at 88% 16%, rgba(83, 107, 131, 0.08) 0px, transparent 48%);
+  }
+
+  ::selection {
+    background-color: rgba(83, 107, 131, 0.18);
+    color: #242C35;
+  }
+}
+
+/* Subtle paper grain overlay for warmth */
+.paper-grain {
+  background-image: radial-gradient(rgba(36, 44, 53, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D4CA;
+  border-radius: 9999px;
+  border: 2px solid #FAF9F6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A5B5A5;
+}
