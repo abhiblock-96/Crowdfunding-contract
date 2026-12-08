@@ -13,7 +13,6 @@ export function HeroSection({ campaigns, onOpenCreate }) {
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
-      {/* Editorial Hero Card */}
       <div className="grid items-center gap-8 rounded-[28px] border border-[#D6D4CA] bg-[#E9E8E2]/65 p-6 sm:p-10 lg:grid-cols-[1.35fr_0.65fr]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -64,7 +63,6 @@ export function HeroSection({ campaigns, onOpenCreate }) {
         </motion.div>
       </div>
 
-      {/* Warm Stat Strip */}
       <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
         {[
           {

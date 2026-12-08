@@ -50,7 +50,6 @@ export function CampaignCard({
       className="group flex cursor-pointer flex-col justify-between rounded-[20px] border border-[#D6D4CA] bg-[#E9E8E2] transition-shadow hover:border-[#536B83]/55 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#536B83]/40"
     >
       <div>
-        {/* Warm deterministic cover art */}
         <div className="relative">
           <CampaignCoverArt id={campaign.id} title={campaign.title} />
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -66,13 +65,11 @@ export function CampaignCard({
           </div>
         </div>
 
-        {/* Body */}
         <div className="p-5">
           <h3 className="font-serif text-xl font-medium leading-snug text-[#242C35] transition-colors group-hover:text-[#536B83]">
             {campaign.title}
           </h3>
 
-          {/* Creator pill */}
           <div className="mt-3 flex items-center gap-2 text-xs text-[#525D68]">
             <CreatorAvatar address={campaign.creator} size={22} />
             <span>Started by</span>
@@ -86,7 +83,6 @@ export function CampaignCard({
             )}
           </div>
 
-          {/* Progress */}
           <div className="mt-5 rounded-xl border border-[#D6D4CA]/80 bg-[#FAF9F6] p-3.5">
             <div className="flex items-baseline justify-between gap-2">
               <div>
@@ -98,9 +94,8 @@ export function CampaignCard({
                 </span>
               </div>
               <span
-                className={`font-mono text-xs font-semibold ${
-                  goalMet ? 'text-[#546E54]' : 'text-[#536B83]'
-                }`}
+                className={`font-mono text-xs font-semibold ${goalMet ? 'text-[#546E54]' : 'text-[#536B83]'
+                  }`}
               >
                 {rawPct}%
               </span>
@@ -111,13 +106,12 @@ export function CampaignCard({
                 initial={{ width: 0 }}
                 animate={{ width: `${pct}%` }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className={`h-full rounded-full ${
-                  campaign.status === 'FAILED'
-                    ? 'bg-[#B66A5A]'
-                    : goalMet
+                className={`h-full rounded-full ${campaign.status === 'FAILED'
+                  ? 'bg-[#B66A5A]'
+                  : goalMet
                     ? 'bg-[#7A947A]'
                     : 'bg-[#536B83]'
-                }`}
+                  }`}
               />
             </div>
 
@@ -136,7 +130,6 @@ export function CampaignCard({
         </div>
       </div>
 
-      {/* Footer / Contextual Hint */}
       <div className="flex items-center justify-between border-t border-[#D6D4CA]/80 px-5 py-3.5">
         {needsWithdraw ? (
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B664B]">

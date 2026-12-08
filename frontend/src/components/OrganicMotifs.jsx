@@ -136,7 +136,7 @@ export function CampaignCoverArt({ id = 1, title = '' }) {
 }
 
 /**
- * Calm editorial line-art illustration for empty states & hero accent.
+ * Calm editorial line-art illustration for hero accent.
  */
 export function HeroIllustration() {
   return (
@@ -157,7 +157,6 @@ export function HeroIllustration() {
         fill="#A5B5A5"
         opacity="0.55"
       />
-      {/* Stylized sprout / stewardship motif */}
       <path
         d="M84 118 L84 74"
         stroke="#242C35"

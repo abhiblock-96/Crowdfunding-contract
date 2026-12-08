@@ -3,7 +3,6 @@
 @theme {
   --color-bg: #FAF9F6;
   --color-surface: #E9E8E2;
-  --color-surface-soft: #F3F2EC;
   --color-ink: #242C35;
   --color-ink-muted: #525D68;
   --color-accent: #536B83;
@@ -45,13 +44,11 @@
   }
 }
 
-/* Subtle paper grain overlay for warmth */
 .paper-grain {
   background-image: radial-gradient(rgba(36, 44, 53, 0.035) 1px, transparent 0);
   background-size: 22px 22px;
 }
 
-/* Custom warm scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
